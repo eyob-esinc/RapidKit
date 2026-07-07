@@ -23,6 +23,13 @@ export interface DropDownProps {
   renderOption?: (option: DropDownOption) => ReactNode;
   disabled?: boolean;
   required?: boolean;
+  /**
+   * Show the inline clear (×) button when a value is selected. Defaults to
+   * `true`. Set to `false` when the option list already models "no selection"
+   * (e.g. an explicit "All" / "None" / "Any" option), so the clear button is
+   * not a redundant second way to reset.
+   */
+  clearable?: boolean;
   helperText?: string;
   error?: string;
   onOpenChange?: (open: boolean) => void;

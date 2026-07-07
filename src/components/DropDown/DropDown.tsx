@@ -33,6 +33,7 @@ export const DropDown = (props: Readonly<DropDownProps>) => {
     renderOption,
     required,
     disabled,
+    clearable = true,
     helperText,
     error,
     onOpenChange,
@@ -54,7 +55,7 @@ export const DropDown = (props: Readonly<DropDownProps>) => {
 
   const selectedOption = options.find((option) => option.value === value);
   const resolvedDisabled = disabled || !canEdit;
-  const canClear = Boolean(value) && !resolvedDisabled;
+  const canClear = clearable && Boolean(value) && !resolvedDisabled;
 
   return (
     <div className={cn('space-y-2', className)}>
